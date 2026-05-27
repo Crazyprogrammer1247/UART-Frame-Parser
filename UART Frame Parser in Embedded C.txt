@@ -1,0 +1,104 @@
+UART Frame Parser in Embedded C
+
+UART byte-by-byte frame parser implemented in Embedded C using a finite state machine with checksum validation, timeout handling, and automatic recovery.
+
+====================================================
+
+FEATURES
+
+- UART frame parsing
+- Finite State Machine (FSM)
+- XOR checksum validation
+- Timeout detection
+- Automatic parser reset
+- Timeout recovery mechanism
+- Payload handling
+- Error handling
+
+====================================================
+
+UART FRAME FORMAT
+
++------+-------+------+----------+-----------+
+| SOF  | CMD   | LEN  | PAYLOAD  | CHECKSUM |
++------+-------+------+----------+-----------+
+| 0xAA | 1 Byte|1 Byte| N Bytes  | 1 Byte   |
++------+-------+------+----------+-----------+
+
+====================================================
+
+CHECKSUM CALCULATION
+
+Checksum is calculated using XOR operation:
+
+CHECKSUM = CMD ^ LEN ^ PAYLOAD_BYTES
+
+Example:
+
+0x01 ^ 0x03 ^ 0x10 ^ 0x20 ^ 0x30 = 0x02
+
+====================================================
+
+STATE MACHINE FLOW
+
+WAIT_FOR_SOF
+      ↓
+RECEIVE_CMD
+      ↓
+RECEIVE_LEN
+      ↓
+RECEIVE_PAYLOAD
+      ↓
+RECEIVE_CHECKSUM
+
+====================================================
+
+PROJECT STRUCTURE
+
+UART-Frame-Parser/
+|
+|-- uart_parser.c
+|-- README.md
+
+====================================================
+
+HOW TO RUN IN DEV-C++
+
+1. Open Dev-C++
+2. Create New Source File
+3. Write uart_parser.c code
+4. Save file as uart_parser.c
+5. Click Execute -> Compile & Run
+6. Observe parser output in console window
+
+====================================================
+
+EXAMPLE OUTPUT
+
+========== TEST 1 ==========
+
+FRAME OK
+CMD = 0x01
+LEN = 3
+PAYLOAD = 10 20 30
+CHECKSUM = 0x02
+
+VALID FRAME RECEIVED
+
+====================================================
+
+CONCEPTS USED
+
+- Embedded C
+- UART Communication
+- Finite State Machine
+- Protocol Parsing
+- Timeout Handling
+- Checksum Validation
+- Error Recovery
+
+====================================================
+
+AUTHOR
+
+Vishakha Bhor
